@@ -316,7 +316,7 @@ function telaLogin() {
       sincronizar(); rotear();
     } catch (e) { msg.textContent = e.message; ok.disabled = false; }
   };
-  ok.onclick = entrar; $('#lgSenha').onkeydown = e => e.key === 'Enter' && entrar();
+  ok.onclick = entrar; $('#lgSenha').onkeydown = e => { if (e.key === 'Enter') entrar(); };
 }
 
 /* ===================== CAMPO ===================== */
