@@ -1,0 +1,44 @@
+APP DE INSPEÇÕES DE SST – ENGIEPREV
+===================================
+
+O QUE É
+- App de campo (celular) + painel do coordenador (computador), no mesmo endereço.
+- Funciona sem internet: fotos e registros ficam no aparelho e são enviados sozinhos quando o sinal volta.
+- Pode ser instalado na tela inicial do celular (Chrome: menu ⋮ > "Adicionar à tela inicial").
+- Tudo gratuito: site no GitHub Pages + banco de dados no Supabase (plano Free).
+
+TROCAR A LOGO DO CLIENTE (sem mexer em código)
+- Painel > Configurações > "Trocar logo". Para outro cliente: "+ Novo cliente", depois envie a logo
+  e cadastre unidades, locais, setores e responsáveis. A logo da ENGIEPREV fica sempre à direita.
+
+PUBLICAÇÃO (uma vez só)
+1) SUPABASE (banco de dados)
+   a. Crie conta grátis em supabase.com e um projeto novo (região São Paulo).
+   b. SQL Editor > New query > cole o conteúdo de supabase/instalar.sql > Run.
+   c. Authentication > Sign In / Providers > desative "Allow new users to sign up"
+      e desative "Confirm email".
+   d. Project Settings > API: copie "Project URL" e a chave "anon public" para o arquivo config.js.
+2) USUÁRIOS
+   - Authentication > Users > Add user > Create new user: e-mail = login@inspecoes.engieprev.app
+     (ex.: joao@inspecoes.engieprev.app), senha, marque "Auto Confirm User".
+   - SQL Editor: rode supabase/criar_usuario.sql trocando e-mail, nome e papel.
+   - No app, o técnico entra só com "joao" e a senha.
+3) GITHUB PAGES (endereço do app)
+   a. Crie conta grátis em github.com e um repositório público (ex.: inspecoes-sst).
+   b. Envie todos os arquivos desta pasta (Add file > Upload files).
+   c. Settings > Pages > Branch "main" / root > Save. O endereço aparece em 1–2 minutos.
+   d. A automação .github/workflows/manter-ativo.yml acessa o banco a cada 3 dias,
+      para o Supabase grátis não pausar.
+
+MULTAS
+- Itens com grau (NR-28 Anexo II) usam o Anexo I por faixa de nº de empregados × fator 1,100184
+  (Portaria MTE nº 1.131/2025: grau 1 até 10 empregados = R$ 693,11; máximo = R$ 6.935,56).
+- Itens da NR-31 (rural, item 28.3.2) usam R$ 392,89 por trabalhador em situação irregular
+  (Lei 5.889/73, art. 18). Os dois valores podem ser atualizados em Configurações.
+- É uma estimativa de exposição; o valor real é definido pela fiscalização.
+
+ARQUIVOS
+- index.html, app.js, style.css, sw.js, manifest.json: o app
+- config.js: conexão com o Supabase (vazio = modo demonstração, dados só no aparelho)
+- nr_itens.json: 2.200 itens das NRs 01, 06, 10, 11, 12, 13, 17, 20, 23, 26, 31, 33, 35
+  com código e grau de infração da NR-28 (Anexo II)

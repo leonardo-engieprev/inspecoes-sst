@@ -1,0 +1,15 @@
+# Acessa o banco a cada 3 dias para o Supabase gratuito não pausar o projeto.
+name: Manter banco ativo
+on:
+  schedule: [{ cron: "0 12 */3 * *" }]
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          URL=$(grep -oP 'supabaseUrl:\s*"\K[^"]+' config.js)
+          KEY=$(grep -oP 'supabaseAnonKey:\s*"\K[^"]+' config.js)
+          [ -z "$URL" ] && { echo "config.js ainda sem Supabase"; exit 0; }
+          curl -sf "$URL/rest/v1/ping?select=id" -H "apikey: $KEY" -H "Authorization: Bearer $KEY"
