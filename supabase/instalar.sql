@@ -46,3 +46,9 @@ insert into public.ping (id) values (1) on conflict do nothing;
 alter table public.ping enable row level security;
 drop policy if exists "ping_ler" on public.ping;
 create policy "ping_ler" on public.ping for select to anon using (true);
+
+-- permissões (projetos novos do Supabase não liberam tabelas novas automaticamente)
+grant usage on schema public to anon, authenticated;
+grant select on public.perfis to authenticated;
+grant select, insert, update, delete on public.inspecoes, public.config to authenticated;
+grant select on public.ping to anon, authenticated;
