@@ -1,5 +1,5 @@
 // Service worker: guarda o app no aparelho para funcionar sem internet.
-const VERSAO = 'insp-sst-v1';
+const VERSAO = 'insp-sst-v2';
 const ARQUIVOS = ['./', 'index.html', 'style.css', 'app.js', 'config.js', 'supabase.js', 'nr_itens.json', 'manifest.json',
   'img/logo_engieprev.png', 'img/logo_grandvalle.png', 'img/icon-192.png', 'img/icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(VERSAO).then(c => c.addAll(ARQUIVOS)).then(() => self.skipWaiting())); });
